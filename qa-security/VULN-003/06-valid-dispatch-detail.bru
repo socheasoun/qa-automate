@@ -1,0 +1,32 @@
+meta {
+  name: Valid dispatch transaction detail
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/backend/dispatchTransactionDetail?orderId={{expressOrderId}}&orderDetailId={{expressOrderDetailId}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+settings {
+  followRedirects: false
+}
+
+tests {
+  test("Accepts a seeded express order and detail", () => expect(res.getStatus()).to.equal(200));
+  test("No SQL error or stack trace leaks", () => {
+    const b = res.getBody();
+    const text = typeof b === "string" ? b : JSON.stringify(b == null ? "" : b);
+    expect(text).to.not.match(/SQLSTATE|SQL syntax|syntax error|PDOException|QueryException|Illuminate\\Database|Fatal error|Stack trace|ORA-[0-9]|mysqli|supplied argument is not a valid/i);
+  });
+}

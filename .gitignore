@@ -1,0 +1,37 @@
+# Local secrets, auth states, and environment files (never commit tokens)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+**/storageState*.json
+**/cookies*.json
+**/*.har
+
+# Playwright MCP & Playwright test artifacts
+.playwright-mcp/
+**/.playwright-mcp/
+playwright-report/
+**/playwright-report/
+test-results/
+**/test-results/
+blob-report/
+**/blob-report/
+playwright/.cache/
+playwright/.auth/
+**/*.trace.zip
+
+# Bruno run outputs and local inspection helpers
+results.json
+**/results.json
+**/results-*.json
+**/bruno-report.*
+.bruno-local-inspect.cjs
+**/.bruno-local-inspect.cjs
+*.log
+
+# Dependencies and OS/editor noise
+node_modules/
+.DS_Store
+Thumbs.db

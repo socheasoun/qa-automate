@@ -1,0 +1,11 @@
+{
+  "entries": [
+    {
+      "path": ".",
+      "include_only": [
+        "qa-security",
+        "qa-e2e"
+      ]
+    }
+  ]
+}

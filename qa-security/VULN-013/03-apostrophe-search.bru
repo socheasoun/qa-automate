@@ -1,0 +1,28 @@
+meta {
+  name: Public product search with an apostrophe
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/searchProduct?search=O%27Brien%20Rice
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  followRedirects: false
+}
+
+tests {
+  test("Accepts an ordinary product name containing an apostrophe", () => expect(res.getStatus()).to.equal(200));
+  test("No SQL error or stack trace leaks", () => {
+    const b = res.getBody();
+    const text = typeof b === "string" ? b : JSON.stringify(b == null ? "" : b);
+    expect(text).to.not.match(/SQLSTATE|SQL syntax|syntax error|PDOException|QueryException|Illuminate\\Database|Fatal error|Stack trace|ORA-[0-9]|mysqli|supplied argument is not a valid/i);
+  });
+}

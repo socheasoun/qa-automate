@@ -1,0 +1,32 @@
+meta {
+  name: Fractional dispatch detail ID
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/backend/dispatchTransactionDetail?orderId={{expressOrderId}}&orderDetailId=1.5
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+settings {
+  followRedirects: false
+}
+
+tests {
+  test("Dispatch detail rejects a fractional ID", () => expect(res.getStatus()).to.be.oneOf([400, 422]));
+  test("No SQL error or stack trace leaks", () => {
+    const b = res.getBody();
+    const text = typeof b === "string" ? b : JSON.stringify(b == null ? "" : b);
+    expect(text).to.not.match(/SQLSTATE|SQL syntax|syntax error|PDOException|QueryException|Illuminate\\Database|Fatal error|Stack trace|ORA-[0-9]|mysqli|supplied argument is not a valid/i);
+  });
+}

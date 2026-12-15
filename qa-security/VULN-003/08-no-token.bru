@@ -1,0 +1,28 @@
+meta {
+  name: Transaction detail without a token
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/backend/transactionDetail?orderId={{expressOrderId}}&orderDetailId={{expressOrderDetailId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  followRedirects: false
+}
+
+tests {
+  test("Requires authentication", () => expect(res.getStatus()).to.be.oneOf([401, 403]));
+  test("No SQL error or stack trace leaks", () => {
+    const b = res.getBody();
+    const text = typeof b === "string" ? b : JSON.stringify(b == null ? "" : b);
+    expect(text).to.not.match(/SQLSTATE|SQL syntax|syntax error|PDOException|QueryException|Illuminate\\Database|Fatal error|Stack trace|ORA-[0-9]|mysqli|supplied argument is not a valid/i);
+  });
+}

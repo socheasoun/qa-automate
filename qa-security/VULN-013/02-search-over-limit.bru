@@ -1,0 +1,28 @@
+meta {
+  name: Public product search over 100 characters
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/searchProduct?search=0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789x
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  followRedirects: false
+}
+
+tests {
+  test("Rejects search text over 100 characters", () => expect(res.getStatus()).to.equal(422));
+  test("No SQL error or stack trace leaks", () => {
+    const b = res.getBody();
+    const text = typeof b === "string" ? b : JSON.stringify(b == null ? "" : b);
+    expect(text).to.not.match(/SQLSTATE|SQL syntax|syntax error|PDOException|QueryException|Illuminate\\Database|Fatal error|Stack trace|ORA-[0-9]|mysqli|supplied argument is not a valid/i);
+  });
+}

@@ -1,0 +1,36 @@
+# Local secrets, auth states, and environment overrides (never commit)
+.env
+.env.*
+!.env.example
+storageState*.json
+*auth*.json
+cookies*.json
+*.har
+*.pem
+*.key
+
+# Playwright MCP & Playwright test artifacts
+.playwright-mcp/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+traces/
+videos/
+*.trace.zip
+
+# Bruno run outputs and logs
+results.json
+results-*.json
+bruno-report.*
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Dependencies and OS/editor noise
+node_modules/
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp

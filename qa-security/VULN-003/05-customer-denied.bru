@@ -1,0 +1,32 @@
+meta {
+  name: Customer cannot read admin transaction detail
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/backend/transactionDetail?orderId={{expressOrderId}}&orderDetailId={{expressOrderDetailId}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+settings {
+  followRedirects: false
+}
+
+tests {
+  test("Rejects a valid customer token on the admin route", () => expect(res.getStatus()).to.equal(403));
+  test("No SQL error or stack trace leaks", () => {
+    const b = res.getBody();
+    const text = typeof b === "string" ? b : JSON.stringify(b == null ? "" : b);
+    expect(text).to.not.match(/SQLSTATE|SQL syntax|syntax error|PDOException|QueryException|Illuminate\\Database|Fatal error|Stack trace|ORA-[0-9]|mysqli|supplied argument is not a valid/i);
+  });
+}

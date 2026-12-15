@@ -1,0 +1,32 @@
+meta {
+  name: Admin order search for a name with an apostrophe
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/backend/orderList?search=O%27Brien
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+settings {
+  followRedirects: false
+}
+
+tests {
+  test("Accepts an ordinary name containing an apostrophe", () => expect(res.getStatus()).to.equal(200));
+  test("No SQL error or stack trace leaks", () => {
+    const b = res.getBody();
+    const text = typeof b === "string" ? b : JSON.stringify(b == null ? "" : b);
+    expect(text).to.not.match(/SQLSTATE|SQL syntax|syntax error|PDOException|QueryException|Illuminate\\Database|Fatal error|Stack trace|ORA-[0-9]|mysqli|supplied argument is not a valid/i);
+  });
+}
